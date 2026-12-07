@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 80 1000 920" role="img" aria-label="GTA4NX">
+  <rect x="69" y="106" width="942" height="865" rx="160" fill="#022B73" stroke="#050505" stroke-width="18"/>
+  <path d="M330 257 L489 257 L466 397 L583 257 L719 257 L557 453 L600 505 Q610 516 632 516 L685 516 L666 622 L580 636 Q532 634 504 601 L442 525 L422 636 L302 636 L348 377 L309 377 Z" fill="#000" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="744,503 764,623 884,623 776,699 793,818 698,746 572,822 632,694 576,636 674,622" fill="#000"/>
+  <polygon points="735,553 749,640 829,640 757,691 770,779 700,725 612,777 653,691 603,640 684,640" fill="#fff"/>
+</svg>

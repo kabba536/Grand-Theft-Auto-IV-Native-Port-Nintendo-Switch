@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA4NX — GTA IV na Nintendo Switch</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo-k-amber.svg">
+<meta name="description" content="Prepara os ficheiros do teu disco de GTA IV para o port GTA4NX na Nintendo Switch. A ISO é lida no teu computador: nada é enviado.">
+<style>
+  :root {
+    --paper: #f3f1ec;
+    --paper-2: #e9e6df;
+    --ink: #1b1a18;
+    --ink-2: #55524c;
+    --line: #d4cfc5;
+    --leather: #7a4e2a;
+    --leather-dark: #5c3a1f;
+    --ok: #2f6b3a;
+    --warn: #8a5a00;
+    --bad: #9b2c22;
+    --radius: 10px;
+    --condensed: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --text: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--text); }
+  a { color: var(--leather); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 700 22px/1 var(--condensed); letter-spacing: .06em; text-transform: uppercase; }
+  .brand img { display: block; }
+  .brand b span { color: var(--leather); }
+  .lang { display: flex; gap: 4px; }
+  .lang button { border: 1px solid var(--line); background: transparent; color: var(--ink-2); font: 600 13px/1 var(--text);
+    padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 8px; min-height: 520px; }
+  .hero h1 { font: 700 clamp(40px, 6vw, 72px)/0.95 var(--condensed); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--leather); display: block; }
+  .hero p.lead { font-size: 18px; color: var(--ink-2); max-width: 30em; margin: 0 0 28px; }
+  .hero .art { align-self: end; }
+  .hero .art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); text-decoration: none;
+    font: 700 15px/1 var(--condensed); letter-spacing: .08em; text-transform: uppercase; padding: 16px 22px; border-radius: 8px; }
+  .cta:hover { background: var(--leather-dark); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pill { font-size: 13px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: #fff8; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 34px/1.05 var(--condensed); text-transform: uppercase; margin: 0 0 8px; letter-spacing: .01em; }
+  .sub { color: var(--ink-2); margin: 0 0 32px; max-width: 46em; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .step .n { font: 700 44px/1 var(--condensed); color: var(--leather); }
+  .step h3 { font: 700 19px/1.2 var(--condensed); text-transform: uppercase; margin: 10px 0 6px; letter-spacing: .03em; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  .tool { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; padding: 24px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2);
+    font: 700 18px/1 var(--condensed); color: var(--ink-2); }
+  .row.done .badge { background: var(--ok); color: #fff; }
+  .row.locked { opacity: .45; pointer-events: none; }
+  .row h3 { margin: 0 0 4px; font: 700 19px/1.3 var(--condensed); text-transform: uppercase; letter-spacing: .03em; }
+  .row p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 8px; padding: 12px 18px; cursor: pointer;
+    background: var(--ink); color: var(--paper); font: 700 14px/1 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
+  .btn:hover { background: var(--leather-dark); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .file-name { font-family: ui-monospace, Consolas, monospace; font-size: 14px; margin-left: 10px; color: var(--ink-2); }
+  .status { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 14px; display: none; }
+  .status.show { display: block; }
+  .status.ok { background: #e6f0e7; color: var(--ok); }
+  .status.warn { background: #f6eedb; color: var(--warn); }
+  .status.bad { background: #f6e2df; color: var(--bad); }
+  .status dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 8px 0 0; color: var(--ink); }
+  .status dt { color: var(--ink-2); }
+  .status dd { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  label.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--ink); }
+
+  .bar { height: 12px; background: var(--paper-2); border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--leather-dark), var(--leather)); transition: width .2s; }
+  .meter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; font-size: 14px; color: var(--ink-2); }
+  .meter b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .current { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 6px; }
+  .path { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--paper-2); padding: 2px 6px; border-radius: 4px; }
+
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--ink-2); margin: 10px 0 0; font-size: 15px; }
+
+  .unsupported { display: none; background: #f6eedb; color: var(--warn); border-radius: 8px; padding: 14px 16px; margin-bottom: 18px; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--ink-2); font-size: 13px; }
+  footer p { margin: 0 0 8px; max-width: 70em; }
+  .foot { display: flex; gap: 20px; align-items: flex-start; }
+  .foot img { flex: none; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 12px; }
+    .hero .art { order: -1; max-width: 520px; }
+    .steps, .faq { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="assets/logo-k-amber.svg" width="40" height="37" alt=""><b>GTA4<span>NX</span></b></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1><span data-i18n="h1a">GTA IV</span><em data-i18n="h1b">na Nintendo Switch</em></h1>
+      <p class="lead" data-i18n="lead">Um port nativo, feito por fãs, a partir do teu próprio disco da Xbox 360. Esta página prepara os ficheiros do jogo a partir da tua ISO e grava-os no cartão SD. Tudo acontece no teu computador: a ISO nunca sai dele.</p>
+      <a class="cta" href="#preparar" data-i18n="cta">Preparar o meu disco</a>
+      <div class="pills">
+        <span class="pill" data-i18n="pill1">Disco USA da Xbox 360</span>
+        <span class="pill" data-i18n="pill2">Nada é enviado</span>
+        <span class="pill" data-i18n="pill3">Chrome ou Edge no computador</span>
+      </div>
+    </div>
+    <div class="art"><img src="assets/niko.jpg" width="1280" height="848" alt="Niko Bellic a calçar as luvas, com uma ponte de Liberty City por trás" data-i18n-alt="alt"></div>
+  </div>
+</div>
+
+<section id="como">
+  <div class="wrap">
+    <h2 data-i18n="howTitle">Como funciona</h2>
+    <p class="sub" data-i18n="howSub">O port não traz o jogo. Precisas do teu disco original de GTA IV, copiado para uma ISO. Esta página extrai dele os ficheiros que o port lê.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="s1t">Descarrega o port</h3><p data-i18n="s1p">Copia a pasta <span class="path">switch</span> do pacote para a raiz do cartão SD. Fica com <span class="path">/switch/gta4nx/gta4nx.nro</span>.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="s2t">Prepara o teu disco</h3><p data-i18n="s2p">Escolhe a tua ISO e o cartão SD aqui em baixo. A página verifica o disco e grava os ficheiros em <span class="path">/switch/gta4nx/LibertyRecomp/game</span>.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="s3t">Joga</h3><p data-i18n="s3p">Põe o SD na Switch e abre GTA IV no menu do homebrew. O primeiro arranque demora um pouco mais.</p></div>
+    </div>
+    <p style="margin:22px 0 0"><a class="btn ghost" href="https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases" target="_blank" rel="noopener" data-i18n="releases">Descarregar o port (GitHub)</a></p>
+  </div>
+</section>
+
+<section id="preparar">
+  <div class="wrap">
+    <h2 data-i18n="toolTitle">Preparar o disco</h2>
+    <p class="sub" data-i18n="toolSub">A ISO é lida aos bocados diretamente do teu disco. Nenhum ficheiro é enviado para a internet; podes até desligar a rede depois de abrir a página.</p>
+    <div class="unsupported" id="unsupported" data-i18n="unsupported">Este browser não consegue gravar numa pasta. Abre esta página no Google Chrome ou no Microsoft Edge num computador (Windows, macOS ou Linux).</div>
+
+    <div class="tool">
+      <div class="row" id="rowIso">
+        <div class="badge">1</div>
+        <div>
+          <h3 data-i18n="t1">Escolhe a tua ISO</h3>
+          <p data-i18n="t1p">A cópia do teu disco de GTA IV da Xbox 360 (.iso, cerca de 7 GB).</p>
+          <input type="file" id="isoInput" accept=".iso,.ISO" hidden>
+          <button class="btn" type="button" id="isoBtn" data-i18n="t1b">Escolher ISO</button><span class="file-name" id="isoName"></span>
+          <div class="status" id="isoStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row locked" id="rowDest">
+        <div class="badge">2</div>
+        <div>
+          <h3 data-i18n="t2">Escolhe o cartão SD</h3>
+          <p data-i18n="t2p">Escolhe a raiz do cartão SD (a pasta que tem a pasta switch). Também podes escolher uma pasta no computador e copiá-la para o SD depois.</p>
+          <button class="btn" type="button" id="destBtn" data-i18n="t2b">Escolher pasta</button><span class="file-name" id="destName"></span>
+          <div class="status" id="destStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row locked" id="rowCopy">
+        <div class="badge">3</div>
+        <div>
+          <h3 data-i18n="t3">Gravar os ficheiros</h3>
+          <p data-i18n="t3p">Cerca de 6,5 GB. Num cartão SD comum demora 5 a 15 minutos. Se parares a meio, voltar a correr continua de onde ficou.</p>
+          <button class="btn" type="button" id="goBtn" data-i18n="t3b">Começar</button>
+          <button class="btn ghost" type="button" id="stopBtn" hidden data-i18n="stop">Parar</button>
+          <div id="progress" hidden>
+            <div class="bar"><i id="barFill"></i></div>
+            <div class="meter"><span><b id="pDone">0</b> / <b id="pTotal">0</b> MB</span><span><b id="pFiles">0</b> / <b id="pFilesTotal">0</b> <span data-i18n="files">ficheiros</span></span><span><b id="pSpeed">0</b> MB/s</span><span><span data-i18n="left">faltam</span> <b id="pEta">—</b></span></div>
+            <div class="current" id="pCurrent"></div>
+          </div>
+          <div class="status" id="copyStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2 data-i18n="faqTitle">Perguntas</h2>
+    <p class="sub"></p>
+    <div class="faq">
+      <details><summary data-i18n="q1">A minha ISO é enviada para algum lado?</summary><p data-i18n="a1">Não. A página lê a ISO no teu computador e grava os ficheiros na pasta que escolheres. Não há servidor nenhum envolvido.</p></details>
+      <details><summary data-i18n="q2">Que disco preciso?</summary><p data-i18n="a2">GTA IV da Xbox 360, edição dos EUA (Title ID 545407F2, versão 5, Media ID 6AC07221). A página verifica isto antes de gravar.</p></details>
+      <details><summary data-i18n="q3">E a edição europeia?</summary><p data-i18n="a3">Ainda não é suportada: o código do port é gerado a partir do executável do disco dos EUA. A página avisa se o disco for outro.</p></details>
+      <details><summary data-i18n="q4">Como faço a ISO do meu disco?</summary><p data-i18n="a4">Com uma Xbox 360 com homebrew ou um leitor de DVD compatível, a partir do teu próprio disco. Não partilhes a ISO nem a descarregues da internet.</p></details>
+      <details><summary data-i18n="q5">Já tenho os ficheiros extraídos numa pasta.</summary><p data-i18n="a5">Então não precisas desta página: copia o conteúdo da pasta (default.xex, audio.rpf, common, common.rpf, xbox360, xbox360.rpf) para /switch/gta4nx/LibertyRecomp/game no SD.</p></details>
+      <details><summary data-i18n="q6">O cartão SD tem de ter quanto espaço?</summary><p data-i18n="a6">Cerca de 7 GB para o jogo, mais uns 150 MB para o port e a cache de shaders.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo-k-blue.svg" width="56" height="52" alt="GTA4NX">
+    <div>
+    <p data-i18n="legal1">GTA4NX é um projeto de fãs, não oficial e sem fins comerciais. Não tem qualquer ligação à Rockstar Games nem à Take-Two Interactive. Grand Theft Auto e GTA IV são marcas das respetivas proprietárias.</p>
+    <p data-i18n="legal2">O port não inclui o jogo. Só podes usá-lo com uma cópia do teu próprio disco original.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/xdvdfs.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    pt: {
+      h1a: 'GTA IV', h1b: 'na Nintendo Switch',
+      lead: 'Um port nativo, feito por fãs, a partir do teu próprio disco da Xbox 360. Esta página prepara os ficheiros do jogo a partir da tua ISO e grava-os no cartão SD. Tudo acontece no teu computador: a ISO nunca sai dele.',
+      cta: 'Preparar o meu disco', pill1: 'Disco USA da Xbox 360', pill2: 'Nada é enviado', pill3: 'Chrome ou Edge no computador',
+      alt: 'Niko Bellic a calçar as luvas, com uma ponte de Liberty City por trás',
+      howTitle: 'Como funciona',
+      howSub: 'O port não traz o jogo. Precisas do teu disco original de GTA IV, copiado para uma ISO. Esta página extrai dele os ficheiros que o port lê.',
+      s1t: 'Descarrega o port', s1p: 'Copia a pasta <span class="path">switch</span> do pacote para a raiz do cartão SD. Fica com <span class="path">/switch/gta4nx/gta4nx.nro</span>.',
+      s2t: 'Prepara o teu disco', s2p: 'Escolhe a tua ISO e o cartão SD aqui em baixo. A página verifica o disco e grava os ficheiros em <span class="path">/switch/gta4nx/LibertyRecomp/game</span>.',
+      s3t: 'Joga', s3p: 'Põe o SD na Switch e abre GTA IV no menu do homebrew. O primeiro arranque demora um pouco mais.',
+      releases: 'Descarregar o port (GitHub)',
+      toolTitle: 'Preparar o disco',
+      toolSub: 'A ISO é lida aos bocados diretamente do teu disco. Nenhum ficheiro é enviado para a internet; podes até desligar a rede depois de abrir a página.',
+      unsupported: 'Este browser não consegue gravar numa pasta. Abre esta página no Google Chrome ou no Microsoft Edge num computador (Windows, macOS ou Linux).',
+      t1: 'Escolhe a tua ISO', t1p: 'A cópia do teu disco de GTA IV da Xbox 360 (.iso, cerca de 7 GB).', t1b: 'Escolher ISO',
+      t2: 'Escolhe o cartão SD', t2p: 'Escolhe a raiz do cartão SD (a pasta que tem a pasta switch). Também podes escolher uma pasta no computador e copiá-la para o SD depois.', t2b: 'Escolher pasta',
+      t3: 'Gravar os ficheiros', t3p: 'Cerca de 6,5 GB. Num cartão SD comum demora 5 a 15 minutos. Se parares a meio, voltar a correr continua de onde ficou.', t3b: 'Começar',
+      stop: 'Parar', files: 'ficheiros', left: 'faltam',
+      faqTitle: 'Perguntas',
+      q1: 'A minha ISO é enviada para algum lado?', a1: 'Não. A página lê a ISO no teu computador e grava os ficheiros na pasta que escolheres. Não há servidor nenhum envolvido.',
+      q2: 'Que disco preciso?', a2: 'GTA IV da Xbox 360, edição dos EUA (Title ID 545407F2, versão 5, Media ID 6AC07221). A página verifica isto antes de gravar.',
+      q3: 'E a edição europeia?', a3: 'Ainda não é suportada: o código do port é gerado a partir do executável do disco dos EUA. A página avisa se o disco for outro.',
+      q4: 'Como faço a ISO do meu disco?', a4: 'Com uma Xbox 360 com homebrew ou um leitor de DVD compatível, a partir do teu próprio disco. Não partilhes a ISO nem a descarregues da internet.',
+      q5: 'Já tenho os ficheiros extraídos numa pasta.', a5: 'Então não precisas desta página: copia o conteúdo da pasta (default.xex, audio.rpf, common, common.rpf, xbox360, xbox360.rpf) para /switch/gta4nx/LibertyRecomp/game no SD.',
+      q6: 'O cartão SD tem de ter quanto espaço?', a6: 'Cerca de 7 GB para o jogo, mais uns 150 MB para o port e a cache de shaders.',
+      legal1: 'GTA4NX é um projeto de fãs, não oficial e sem fins comerciais. Não tem qualquer ligação à Rockstar Games nem à Take-Two Interactive. Grand Theft Auto e GTA IV são marcas das respetivas proprietárias.',
+      legal2: 'O port não inclui o jogo. Só podes usá-lo com uma cópia do teu próprio disco original.',
+      reading: 'A ler a ISO…',
+      notIso: 'Isto não é uma ISO de um disco da Xbox 360 (não encontrei o sistema de ficheiros XDVDFS).',
+      noXex: 'A ISO abriu, mas não tem um default.xex válido na raiz. Não parece ser um disco de jogo.',
+      notGta: 'Esta ISO não é de GTA IV.',
+      ok: 'Disco certo: GTA IV, edição dos EUA.',
+      otherVersion: 'É GTA IV, mas não é o disco dos EUA para o qual o port foi feito. Pode não funcionar.',
+      continueAnyway: 'Continuar mesmo assim',
+      lTitle: 'Title ID', lVersion: 'Versão', lMedia: 'Media ID', lFiles: 'Ficheiros', lSize: 'Tamanho',
+      readErr: 'Erro a ler a ISO: ',
+      destRoot: 'Parece a raiz de um cartão SD da Switch. Os ficheiros vão para:',
+      destOther: 'Esta pasta não parece a raiz do cartão SD (não tem a pasta switch nem Nintendo). Os ficheiros vão para a pasta abaixo; depois copia a pasta switch para a raiz do SD:',
+      destDenied: 'Sem permissão para gravar nesta pasta.',
+      copying: 'A gravar…', stopped: 'Parado. Carrega em Começar para continuar de onde ficou.',
+      done: 'Pronto! Os ficheiros do jogo estão em /switch/gta4nx/LibertyRecomp/game. Se ainda não o fizeste, copia também a pasta switch do pacote do port.',
+      skipped: ' ficheiros já estavam completos e foram saltados.',
+      copyErr: 'Erro a gravar: '
+    },
+    en: {
+      h1a: 'GTA IV', h1b: 'on Nintendo Switch',
+      lead: 'A native fan-made port, built from your own Xbox 360 disc. This page prepares the game files from your ISO and writes them to your SD card. Everything happens on your computer: the ISO never leaves it.',
+      cta: 'Prepare my disc', pill1: 'Xbox 360 USA disc', pill2: 'Nothing is uploaded', pill3: 'Chrome or Edge on a computer',
+      alt: 'Niko Bellic pulling on his gloves, with a Liberty City bridge behind him',
+      howTitle: 'How it works',
+      howSub: 'The port does not include the game. You need your original GTA IV disc, copied to an ISO. This page extracts the files the port reads from it.',
+      s1t: 'Download the port', s1p: 'Copy the package’s <span class="path">switch</span> folder to the root of your SD card. You get <span class="path">/switch/gta4nx/gta4nx.nro</span>.',
+      s2t: 'Prepare your disc', s2p: 'Choose your ISO and your SD card below. The page checks the disc and writes the files to <span class="path">/switch/gta4nx/LibertyRecomp/game</span>.',
+      s3t: 'Play', s3p: 'Put the SD card in the Switch and open GTA IV from the homebrew menu. The first start takes a little longer.',
+      releases: 'Download the port (GitHub)',
+      toolTitle: 'Prepare the disc',
+      toolSub: 'The ISO is read piece by piece straight from your drive. No file is sent over the internet; you can even go offline once the page is open.',
+      unsupported: 'This browser cannot write to a folder. Open this page in Google Chrome or Microsoft Edge on a computer (Windows, macOS or Linux).',
+      t1: 'Choose your ISO', t1p: 'The copy of your Xbox 360 GTA IV disc (.iso, about 7 GB).', t1b: 'Choose ISO',
+      t2: 'Choose the SD card', t2p: 'Choose the root of the SD card (the folder that holds the switch folder). You can also choose a folder on your computer and copy it to the SD card later.', t2b: 'Choose folder',
+      t3: 'Write the files', t3p: 'About 6.5 GB. On a typical SD card it takes 5 to 15 minutes. If you stop halfway, running it again picks up where it left off.', t3b: 'Start',
+      stop: 'Stop', files: 'files', left: 'left',
+      faqTitle: 'Questions',
+      q1: 'Is my ISO uploaded anywhere?', a1: 'No. The page reads the ISO on your computer and writes the files to the folder you choose. No server is involved.',
+      q2: 'Which disc do I need?', a2: 'GTA IV for Xbox 360, USA edition (Title ID 545407F2, version 5, Media ID 6AC07221). The page checks this before writing.',
+      q3: 'What about the European edition?', a3: 'Not supported yet: the port’s code is generated from the USA disc’s executable. The page warns you if the disc is a different one.',
+      q4: 'How do I make an ISO of my disc?', a4: 'With a homebrew-enabled Xbox 360 or a compatible DVD drive, from your own disc. Do not share the ISO or download one.',
+      q5: 'I already have the files extracted in a folder.', a5: 'Then you do not need this page: copy the folder’s contents (default.xex, audio.rpf, common, common.rpf, xbox360, xbox360.rpf) to /switch/gta4nx/LibertyRecomp/game on the SD card.',
+      q6: 'How much space does the SD card need?', a6: 'About 7 GB for the game, plus about 150 MB for the port and its shader cache.',
+      legal1: 'GTA4NX is an unofficial, non-commercial fan project. It is not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA IV are trademarks of their respective owners.',
+      legal2: 'The port does not include the game. You may only use it with a copy of your own original disc.',
+      reading: 'Reading the ISO…',
+      notIso: 'This is not an Xbox 360 disc ISO (no XDVDFS file system found).',
+      noXex: 'The ISO opened, but there is no valid default.xex at its root. It does not look like a game disc.',
+      notGta: 'This ISO is not GTA IV.',
+      ok: 'Right disc: GTA IV, USA edition.',
+      otherVersion: 'This is GTA IV, but not the USA disc the port was made for. It may not work.',
+      continueAnyway: 'Continue anyway',
+      lTitle: 'Title ID', lVersion: 'Version', lMedia: 'Media ID', lFiles: 'Files', lSize: 'Size',
+      readErr: 'Error reading the ISO: ',
+      destRoot: 'This looks like the root of a Switch SD card. The files go to:',
+      destOther: 'This folder does not look like the SD card’s root (no switch or Nintendo folder). The files go to the folder below; then copy the switch folder to the root of the SD card:',
+      destDenied: 'No permission to write to this folder.',
+      copying: 'Writing…', stopped: 'Stopped. Press Start to continue where it left off.',
+      done: 'Done! The game files are in /switch/gta4nx/LibertyRecomp/game. If you have not yet, also copy the port package’s switch folder.',
+      skipped: ' files were already complete and were skipped.',
+      copyErr: 'Error while writing: '
+    }
+  };
+
+  var lang = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+  try { var saved = localStorage.getItem('gta4nx-lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
+  function t(k) { return T[lang][k]; }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = t(el.getAttribute('data-i18n-alt')); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    if (lastIso) showIso(lastIso);
+    if (destHandle) showDest();
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { lang = b.dataset.lang; try { localStorage.setItem('gta4nx-lang', lang); } catch (e) {} applyLang(); });
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var canWrite = typeof window.showDirectoryPicker === 'function';
+  if (!canWrite) $('unsupported').style.display = 'block';
+
+  function setStatus(el, kind, html) { el.className = 'status show ' + kind; el.innerHTML = html; }
+  function mb(n) { return (n / 1048576).toFixed(0); }
+  function gb(n) { return n >= 1073741824 ? (n / 1073741824).toFixed(2) + ' GB' : (n / 1048576).toFixed(1) + ' MB'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var isoFile = null, iso = null, entries = null, lastIso = null, accepted = false, destHandle = null, destIsRoot = false;
+  var SKIP = /^\$systemupdate(\/|$)/i;
+  var GAME_PATH = ['switch', 'gta4nx', 'LibertyRecomp', 'game'];
+
+  function unlock() {
+    $('rowIso').classList.toggle('done', accepted);
+    $('rowDest').classList.toggle('locked', !(accepted && canWrite));
+    $('rowDest').classList.toggle('done', !!destHandle);
+    $('rowCopy').classList.toggle('locked', !(accepted && destHandle && canWrite));
+  }
+
+  $('isoBtn').addEventListener('click', function () { $('isoInput').click(); });
+  $('isoInput').addEventListener('change', async function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    isoFile = f; accepted = false; lastIso = null; unlock();
+    $('isoName').textContent = f.name + ' — ' + gb(f.size);
+    setStatus($('isoStatus'), 'warn', esc(t('reading')));
+    try {
+      var x = new GTA4NXIso.XIso(async function (o, l) { return new Uint8Array(await f.slice(o, o + l).arrayBuffer()); }, f.size);
+      if (!(await x.open())) { setStatus($('isoStatus'), 'bad', esc(t('notIso'))); return; }
+      var list = await x.walk();
+      var info = await x.readXexInfo(list);
+      iso = x; entries = list.filter(function (e) { return !SKIP.test(e.path); });
+      lastIso = { info: info };
+      showIso(lastIso);
+    } catch (err) {
+      setStatus($('isoStatus'), 'bad', esc(t('readErr') + (err && err.message || err)));
+    }
+  });
+
+  function showIso(s) {
+    var E = GTA4NXIso.EXPECTED, info = s.info, hex = GTA4NXIso.hex8;
+    if (!info) { setStatus($('isoStatus'), 'bad', esc(t('noXex'))); accepted = false; unlock(); return; }
+    var files = entries.filter(function (e) { return !e.isDir; });
+    var bytes = files.reduce(function (a, e) { return a + e.size; }, 0);
+    var dl = '<dl><dt>' + t('lTitle') + '</dt><dd>' + hex(info.titleId) + '</dd><dt>' + t('lVersion') + '</dt><dd>' + info.version +
+      '</dd><dt>' + t('lMedia') + '</dt><dd>' + hex(info.mediaId) + '</dd><dt>' + t('lFiles') + '</dt><dd>' + files.length +
+      '</dd><dt>' + t('lSize') + '</dt><dd>' + gb(bytes) + '</dd></dl>';
+    if (info.titleId !== E.titleId) { setStatus($('isoStatus'), 'bad', esc(t('notGta')) + dl); accepted = false; }
+    else if (info.version === E.version && info.mediaId === E.mediaId) { setStatus($('isoStatus'), 'ok', esc(t('ok')) + dl); accepted = true; }
+    else {
+      setStatus($('isoStatus'), 'warn', esc(t('otherVersion')) + dl +
+        '<label class="check"><input type="checkbox" id="anyway"' + (s.anyway ? ' checked' : '') + '> ' + esc(t('continueAnyway')) + '</label>');
+      accepted = !!s.anyway;
+      $('anyway').addEventListener('change', function () { s.anyway = this.checked; accepted = this.checked; unlock(); });
+    }
+    unlock();
+  }
+
+  $('destBtn').addEventListener('click', async function () {
+    try {
+      var h = await window.showDirectoryPicker({ id: 'gta4nx-sd', mode: 'readwrite' });
+      if ((await h.requestPermission({ mode: 'readwrite' })) !== 'granted') { setStatus($('destStatus'), 'bad', esc(t('destDenied'))); return; }
+      destHandle = h; destIsRoot = false;
+      for await (var name of h.keys()) { if (/^(switch|nintendo|atmosphere)$/i.test(name)) { destIsRoot = true; break; } }
+      showDest();
+    } catch (err) { if (err && err.name !== 'AbortError') setStatus($('destStatus'), 'bad', esc(err.message || err)); }
+    unlock();
+  });
+
+  function showDest() {
+    $('destName').textContent = destHandle.name;
+    var p = '<p style="margin:6px 0 0"><span class="path">' + esc(destHandle.name + '/' + GAME_PATH.join('/')) + '</span></p>';
+    setStatus($('destStatus'), destIsRoot ? 'ok' : 'warn', esc(t(destIsRoot ? 'destRoot' : 'destOther')) + p);
+  }
+
+  var stopping = false, running = false;
+  $('stopBtn').addEventListener('click', function () { stopping = true; });
+  $('goBtn').addEventListener('click', async function () {
+    if (running || !iso || !destHandle) return;
+    running = true; stopping = false;
+    $('goBtn').disabled = true; $('stopBtn').hidden = false; $('progress').hidden = false;
+    setStatus($('copyStatus'), 'warn', esc(t('copying')));
+    var CHUNK = 8 * 1048576;
+    var files = entries.filter(function (e) { return !e.isDir; });
+    var total = files.reduce(function (a, e) { return a + e.size; }, 0);
+    var done = 0, nFiles = 0, skipped = 0, t0 = performance.now(), written = 0;
+    $('pTotal').textContent = mb(total); $('pFilesTotal').textContent = files.length;
+    function tick(cur) {
+      var secs = (performance.now() - t0) / 1000, speed = secs > 0.5 ? written / 1048576 / secs : 0;
+      $('barFill').style.width = (total ? 100 * done / total : 100).toFixed(1) + '%';
+      $('pDone').textContent = mb(done); $('pFiles').textContent = nFiles; $('pSpeed').textContent = speed.toFixed(1);
+      var rest = speed > 0 ? (total - done) / 1048576 / speed : 0;
+      $('pEta').textContent = speed > 0 ? (rest >= 60 ? Math.ceil(rest / 60) + ' min' : Math.ceil(rest) + ' s') : '—';
+      if (cur !== undefined) $('pCurrent').textContent = cur;
+    }
+    var dirCache = {};
+    async function dirFor(parts) {
+      var key = parts.join('/');
+      if (dirCache[key]) return dirCache[key];
+      var h = parts.length ? await (await dirFor(parts.slice(0, -1))).getDirectoryHandle(parts[parts.length - 1], { create: true }) : destHandle;
+      dirCache[key] = h;
+      return h;
+    }
+    try {
+      var base = GAME_PATH.slice();
+      for (var i = 0; i < entries.length; i++) if (entries[i].isDir) await dirFor(base.concat(entries[i].path.split('/')));
+      for (var k = 0; k < files.length; k++) {
+        if (stopping) break;
+        var e = files[k], parts = e.path.split('/'), name = parts.pop();
+        var dir = await dirFor(base.concat(parts));
+        var fh = await dir.getFileHandle(name, { create: true });
+        var existing = await fh.getFile();
+        if (existing.size === e.size && e.size > 0) { done += e.size; nFiles++; skipped++; tick(e.path); continue; }
+        tick(e.path);
+        var w = await fh.createWritable({ keepExistingData: false });
+        var start = iso.offsetOf(e.sector), pos = 0, aborted = false;
+        try {
+          while (pos < e.size) {
+            if (stopping) { aborted = true; break; }
+            var n = Math.min(CHUNK, e.size - pos);
+            var buf = await isoFile.slice(start + pos, start + pos + n).arrayBuffer();
+            if (buf.byteLength !== n) throw new Error('short read: ' + e.path);
+            await w.write(buf);
+            pos += n; done += n; written += n; tick();
+          }
+        } finally {
+          if (aborted) await w.abort(); else await w.close();
+        }
+        if (!aborted) nFiles++;
+      }
+      tick('');
+      if (stopping) setStatus($('copyStatus'), 'warn', esc(t('stopped')));
+      else {
+        setStatus($('copyStatus'), 'ok', esc(t('done')) + (skipped ? ' ' + skipped + esc(t('skipped')) : ''));
+        $('rowCopy').classList.add('done');
+      }
+    } catch (err) {
+      setStatus($('copyStatus'), 'bad', esc(t('copyErr') + (err && err.message || err)));
+    } finally {
+      running = false; $('goBtn').disabled = false; $('stopBtn').hidden = true;
+    }
+  });
+
+  applyLang();
+  unlock();
+})();
+</script>
+</body>
+</html>
