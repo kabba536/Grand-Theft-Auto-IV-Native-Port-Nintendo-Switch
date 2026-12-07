@@ -1,0 +1,23 @@
+{
+ "version": "v140",
+ "files": [
+  {
+   "src": "port/gta4nx.nro",
+   "dest": "switch/gta4nx/gta4nx.nro",
+   "size": 75124599,
+   "sha256": "47c7769c461eb8929ca2d971b25b879032dea31ecbb12c826cad7d04aef2780f"
+  },
+  {
+   "src": "port/gta4nx_shaders_f16778687.bin",
+   "dest": "switch/gta4nx/gta4nx_shaders_f16778687.bin",
+   "size": 42319516,
+   "sha256": "bfcd8bb3b353155c1430c88056ce9a88e1776fc2bb699b299555db7af26ba45e"
+  },
+  {
+   "src": "port/gta4nx_shaders_f16778687.bin.idx",
+   "dest": "switch/gta4nx/gta4nx_shaders_f16778687.bin.idx",
+   "size": 99584,
+   "sha256": "1176011ef79d2441c786ce074a3457eac9c75fbc4e72ebe830cc8371cadf4ec8"
+  }
+ ]
+}
