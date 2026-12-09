@@ -350,11 +350,10 @@ This Nintendo Switch port builds upon contributions, tools and technical foundat
 - **[Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp)** — Original static recompilation of Grand Theft Auto IV for Xbox 360.
 - **[LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid)** (vaduur) — ARM64 porting foundations.
 - **ReXGlue** (Tom Clay), derived from **Xenia** (Ben Vanik and contributors) — Xbox 360 recompilation runtime.
-- **BigTheftNX-4 / Theft4-NX** (TheGabr0-AI) — Shared technical foundations
+- **TheGabr0** — Shared technical foundations.
 - **reNut** — Rendering and Xbox 360 porting foundations.
 - **mesa-switch** (danfromtico, NaGaa95) — Nintendo Switch graphics development foundations.
 - **StevensND** — Need for Speed: Most Wanted Nintendo Switch port and technical reference.
-- **Aibex** — NoFlicker contributions.
 - **switchbrew / devkitPro** — Nintendo Switch homebrew libraries and development toolchain.
 - **FFmpeg** — Audio decoding.
 - **Community testers** — Gameplay testing, performance reports, bug reports and feedback.
