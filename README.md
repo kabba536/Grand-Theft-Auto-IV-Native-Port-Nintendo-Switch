@@ -1,190 +1,394 @@
-# GTA IV for Nintendo Switch (homebrew)
+# Grand Theft Auto IV Native Port for Nintendo Switch
 
-Grand Theft Auto IV (Xbox 360, USA, Title Update 8) running natively on the Nintendo Switch as a
-homebrew NRO. No game files are included: you need your own copy of the game.
+GTA4NX is a native port of Grand Theft Auto IV for Nintendo Switch, based on the static recompilation of the original Xbox 360 executable.
+
+Experience Liberty City directly on Nintendo Switch hardware, with an optimized native rendering pipeline, improved performance, corrected graphics, custom settings and continued development.
+
+No game files are included. You must provide your own legitimate copy of Grand Theft Auto IV.
 
 > [!IMPORTANT]
-> **This port is still experimental. The final version is still in active development.** The goal
-> is a GTA IV port that feels truly worthy of the Nintendo Switch; neither download below is being
-> presented as the finished version.
+> **GTA4NX v158 is the current recommended release.**
+>
+> Recent community testing has reported performance between **26 and 30 FPS at stock clock speeds**, while an overclocked Nintendo Switch OLED achieved an average of **32 FPS**, with a recorded maximum of **41 FPS at 960×540**.
+>
+> Development remains active, with further performance improvements and Episodes from Liberty City support currently in development.
 
-## Download: choose your build
+https://github.com/user-attachments/assets/1d96c072-dab0-4d0d-b4e4-3d3f17e054a4
 
-The builds are published as separate releases so their files cannot be confused. **Do not mix an
-NRO from one release with the `native.toml` from the other.**
+## Download
 
-| Build | Recommended for | Status | Main trade-off |
-|---|---|---|---|
-| **[v35 — Performance Edition](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v35-performance)** | The most consistent and established option | Stable test build | Lower nearby detail, but a longer horizon and denser population profile |
-| **[v50 RC1 — Quality Edition](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v50-quality-rc1)** | Testing newer renderer work and sharper nearby geometry | **Pre-release / release candidate** | Higher nearby detail, but a shorter horizon and lower population profile; final console validation is still in progress |
+### GTA4NX v158 — Best Edition
 
-**Spanish installation guide:** [Guía de instalación en español](INSTALL_ES.md)
+**[Download the latest release](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v158-best-build-stable)**
 
-### What “Performance” and “Quality” mean here
+Version 158 represents the most complete and visually stable GTA4NX release tested by the developer so far.
 
-“Quality” means higher **nearby geometry/detail** and better protection of complete vehicle and
-character shadows. It does not mean that every setting is higher. v35 draws the city farther away
-and uses more traffic and pedestrians; v50 concentrates more detail near the player and reduces the
-horizon/population to control the extra cost.
+It introduces cumulative improvements to performance, graphics, lighting, reflections, memory management, shader processing and overall gameplay stability.
 
-These are two different tuning choices, not a promise that one build will be faster in every scene.
-Frame rate still depends heavily on location, time of day, effects, shader cache and console mode.
+Always download the runtime package from the release page.
 
-### Observed frame-rate ranges
+**Do not mix executables, configuration files or shader caches from different versions.**
 
-These are approximate results from real Nintendo Switch testing, not fixed guarantees. Performance
-can vary with the area, time of day, on-screen effects, shader cache and console mode.
+Previous releases remain available for historical purposes.
 
-| Situation | v35 Performance | v50 Quality RC1 |
-|---|---:|---:|
-| General gameplay | **25–30 FPS** | **20–25 FPS** |
-| Some interiors | Up to **30 FPS** | Up to **30 FPS**, but may vary |
-| Driving through the city | **22–28 FPS**, depending on the in-game time of day | **17–24 FPS** |
-| Lowest observed value | Normally within the ranges above | **13 FPS** when a train passes; outside that case, observed minimums have not fallen below **17 FPS** |
+## Performance
 
-## v35 Performance Edition — improvements
+The following results include recent community testing on actual Nintendo Switch hardware.
 
-v35 is the conservative performance release. Compared with the older build previously on the main
-repository page, it keeps the established PGO build, native audio DSP, texture cache and reserved
-texture arena, and adds the following renderer-side reductions:
+Performance varies depending on internal resolution, console model, clock speeds, location, time of day, traffic, weather and graphical effects.
 
-- the small sun-shadow-caster filter now works during normal play, not only while the profiler is
-  active;
-- three diagnostic fixed-state hashes per draw are disabled on Switch;
-- a diagnostic string is read once per frame instead of copied for every command;
-- repeated `required-binding-failed` messages are rate-limited instead of synchronously writing
-  tens of thousands of lines to the SD card during a session.
+### Latest community benchmark
 
-The v35 profile favours a longer 150 m horizon and more street population, while keeping nearby
-detail at 0.45. It is the recommended starting point when predictability matters more than the
-newer visual experiments.
+**Nintendo Switch OLED — GTA4NX v158**
 
-## v50 Quality RC1 — improvements
+| Configuration | Value |
+|---|---:|
+| Internal resolution | 960 × 540 |
+| CPU | 1785 MHz |
+| GPU | 921 MHz |
+| Memory | 1600 MHz |
+| Minimum reported FPS | **27 FPS** |
+| Average reported FPS | **32 FPS** |
+| Maximum reported FPS | **41 FPS** |
 
-v50 includes the v35 work and the cumulative v36–v50 renderer changes:
+### Community-reported gameplay performance
 
-- reuses scratch memory for converted vertex buffers and avoids conversion work when a persistent
-  GPU copy already exists;
-- moves frame-queue back-pressure outside the command-capture lock and batches attachment barriers;
-- releases CPU-side texture copies after GPU upload and handles texture-capture allocation failure
-  without terminating the game;
-- removes repeated diagnostic-context clearing and reduces cross-core cache-line traffic in the
-  command pool;
-- adds a Switch lock-free path for compatible multi-object waits;
-- avoids re-registering unchanged vertex declarations and removes unnecessary vector-register
-  save/reload blocks from generated code where analysis proves they are unused;
-- protects vehicle, pedestrian, skinned, wheel, hair and weapon shaders from the small-shadow cut;
-- discards eligible small sun-shadow pieces before they cross the full renderer pipeline;
-- **v50 fixes the v49 shadow regression** by carrying the dropped draw's dirty-state words into the
-  next draw or clear, preventing stale shader constants and flickering/disappearing shadows.
+| Configuration | Reported performance |
+|---|---|
+| Stock clock speeds — 540p | **26–30 FPS** |
+| Overclocked Switch OLED — 540p | **32 FPS average** |
+| Maximum reported performance | **41 FPS** |
+| Additional community reports | **27–30 FPS**, with occasional drops to 20–25 FPS |
 
-The dirty-state fix was replay-tested on PC over 4 × 20,000 randomized draws: the reference and v50
-paths produced zero incorrect draws, while the v49 behaviour produced 53,046. The project tests
-available for dirty state, draw-state cache and ownership/retirement also passed. Visual shadow
-quality and the final performance benefit must still be confirmed across more real Switch sessions,
-which is why this release is explicitly marked as a candidate.
+These results are individual community reports rather than controlled benchmarks across every console and gameplay scenario.
+
+A consistent 30 FPS experience across the entirety of Liberty City remains one of the project's main development objectives.
+
+### Overclocking
+
+Overclocking is optional.
+
+GTA4NX can run at stock Nintendo Switch clock speeds. Higher clock speeds may improve performance, reduce frame-time spikes and help maintain smoother gameplay in demanding areas.
+
+The clock speeds listed above describe an individual community test and should not be interpreted as universally safe or recommended settings.
+
+## Graphics and visual improvements
+
+Version 158 includes extensive corrections to the rendering pipeline.
+
+### Lighting and HDR
+
+- Corrected excessive white brightness.
+- Improved HDR exposure calculations.
+- Improved lighting consistency.
+- Corrected shader arithmetic.
+- Improved preservation of the original game's visual atmosphere.
+
+### Shadows
+
+- Improved vehicle and pedestrian shadows.
+- Corrected shadow rendering inconsistencies.
+- Improved depth-buffer handling.
+- Corrected previously reported disappearing and flickering geometry.
+
+### Reflections and transparency
+
+- Improved vehicle reflections.
+- Corrected reflection mipmap handling.
+- Improved window and glass rendering.
+- Corrected transparency inconsistencies.
+- Addressed several previously reported flickering issues.
+
+### Rendering optimizations
+
+- Improved GPU synchronization.
+- Reduced redundant graphics operations.
+- Improved GPU resource management.
+- Optimized shader processing.
+- Improved rendering-state handling.
+- Improved depth-buffer restoration.
+- Improved graphics memory management.
+- Reduced unnecessary memory transfers.
+
+## CPU and system optimizations
+
+GTA4NX includes ongoing optimization work designed specifically for Nintendo Switch hardware.
+
+Development areas include:
+
+- Multicore processing.
+- Parallel rendering.
+- CPU thread scheduling.
+- Native ARM64 execution.
+- Profile-guided optimization (PGO).
+- Audio processing.
+- Animation and job-worker processing.
+- Memory allocation.
+- Resource streaming.
+- Texture management.
+- Shader and pipeline caching.
+- Frame-time consistency.
+
+Further improvements are actively being developed, particularly for demanding city areas and stock-clock performance.
+
+## GTA4NX Custom Menu
+
+GTA4NX includes a custom in-game settings menu designed to allow players to configure their gameplay experience directly from the console.
+
+### Opening the menu
+
+Press the following buttons simultaneously:
+
+**L + R + D-PAD UP**
+
+The menu includes options for:
+
+- Internal rendering resolution.
+- Graphics settings.
+- Performance settings.
+- Frame-rate configuration.
+- Control configuration.
+- Advanced rendering options.
+- Additional gameplay and system settings.
+
+### Recommended performance configuration
+
+Players looking for higher and more consistent frame rates can select:
+
+**960 × 540 (540p)**
+
+For players who prefer higher image quality, higher internal resolutions are also available, although these may increase GPU workload.
+
+Some settings require a game restart before taking effect.
+
+## Stability and playability
+
+Version 158 has undergone developer testing and is now receiving additional community validation.
+
+During the latest developer testing sessions:
+
+- No crashes were encountered.
+- No mission-breaking issues were encountered.
+- General exploration and driving remained playable.
+- Combat and mission gameplay remained functional.
+- Previously reported major graphical regressions were addressed.
+- The game remained playable without overclocking.
+
+The community has also reported encouraging results regarding gameplay performance and responsiveness.
+
+These observations apply to the reported testing sessions and do not guarantee that every mission, location or hardware configuration is free from issues.
 
 ## How it works
 
-There is no emulator. The game's original PowerPC code is statically recompiled ahead of time and
-built as a native ARM program for the Switch, while graphics are rendered natively through Vulkan.
-The port adds the Switch platform layer, renderer, audio path and performance work needed to run it.
+GTA4NX is not an emulator.
+
+The original Xbox 360 PowerPC executable is statically recompiled ahead of time into native ARM64 machine code.
+
+This allows Grand Theft Auto IV to execute directly on Nintendo Switch hardware.
+
+The port includes a dedicated platform implementation and native rendering pipeline, together with audio processing, resource management, input handling, shader translation and hardware-specific optimizations.
+
+The objective is to preserve the original Grand Theft Auto IV experience while making the best possible use of the Nintendo Switch's hardware.
 
 ## Requirements
 
-- A Nintendo Switch running custom firmware (Atmosphère).
-- Your own **GTA IV Xbox 360 disc image (USA)** and **Title Update 8** (`TU_1A581VI_...`).
-- About 10 GB free on the SD card.
-- Docked mode is recommended for the higher GPU clock.
+- Nintendo Switch running custom firmware, such as Atmosphère.
+- Your own legitimate Grand Theft Auto IV Xbox 360 disc image (USA).
+- Grand Theft Auto IV Title Update 8 (`TU_1A581VI_...`).
+- Approximately 10 GB of free storage on the SD card.
+- Homebrew Menu running in title mode.
+
+Overclocking is optional.
 
 ## Installation
 
-1. Open the release for the build you want and download its runtime ZIP — not the source-code ZIP.
-2. Extract the ZIP to the root of the SD card. It installs:
+1. Download the GTA4NX v158 runtime package from the GitHub Releases page.
+
+2. Extract the package to the root of your Nintendo Switch SD card.
+
+3. The runtime files should be installed in:
+
    ```text
-   sdmc:/switch/gta4nx/gta4nx.nro
-   sdmc:/switch/gta4nx/LibertyRecomp/native.toml
+   sdmc:/switch/gta4nx/
    ```
-3. Extract your own disc image and copy the game files and Title Update 8 to:
+
+4. The runtime package includes:
+
+   - `gta4nx.nro`
+   - `gta4.toml`
+   - Precompiled shader cache
+   - Shader cache index
+
+5. Extract your own Grand Theft Auto IV disc image and copy the game files and Title Update 8 to the corresponding installation directories:
+
    ```text
    sdmc:/switch/gta4nx/install/gta4_disc/
    sdmc:/switch/gta4nx/install/TU_1A581VI_.../
    ```
-4. Open any installed game while holding **R** to enter the Homebrew Menu in title mode. Do not
-   launch GTA4NX from the Album.
-5. Select GTA IV. The first start installs game data and builds the shader cache, so it takes longer
-   and may stutter heavily for the first few minutes.
 
-For the complete Spanish walkthrough, updating instructions and troubleshooting, see
-[INSTALL_ES.md](INSTALL_ES.md).
+6. Open any installed Nintendo Switch game while holding **R** to enter the Homebrew Menu in title mode.
+
+7. Select GTA IV.
+
+8. Allow the initial installation and resource preparation to complete.
+
+9. Enjoy Liberty City on your Nintendo Switch.
+
+> [!WARNING]
+> Do not launch GTA4NX through the Album application. Applet mode does not provide sufficient memory for the game.
+
+**Spanish installation guide:** [Guía de instalación en español](INSTALL_ES.md)
+
+## Updating from an older version
+
+Copy the complete `switch` folder from the v158 release package to the root of your SD card and replace the corresponding runtime files.
+
+Always use the executable, configuration file and shader cache provided together with the same release.
+
+Do not mix runtime components from older builds.
+
+Back up your save data and custom settings before updating.
 
 ## Known limitations
 
-- Busy city areas remain CPU-limited; collisions, smoke, sparks and glass can become GPU-limited.
-- Handheld mode is slower because of its lower GPU clock.
-- The 640×360 internal resolution, upscaled with FSR 1, can look soft on a TV.
-- Raising `gta4_streaming_budget_scale` above 1.25 has not improved performance and has caused
-  out-of-memory failures in earlier tests. Keep the included profile.
-- The first minutes after an update can stutter while shaders are rebuilt.
-- Launching through a Home Menu forwarder currently shows an error; use the Homebrew Menu in title
-  mode.
-- v50 RC1 still needs wider console validation for long-session memory behaviour, shadow rendering
-  and its real-world performance gain.
+Despite the substantial improvements introduced in v158, the Nintendo Switch still has hardware limitations.
+
+- Extremely demanding city scenes may temporarily reduce frame rates.
+- Heavy traffic, collisions, particles and complex lighting can increase processing costs.
+- Stock clock speeds may result in occasional delayed texture loading.
+- Initial shader and resource preparation may cause temporary stuttering.
+- Performance varies depending on the selected internal resolution.
+- A perfectly locked 30 FPS experience across every area of Liberty City remains a development goal.
+
+Further optimization and community testing are ongoing.
+
+## Development roadmap
+
+Future development will focus on:
+
+- [ ] Consistently stable 30 FPS gameplay.
+- [ ] Further CPU optimization.
+- [ ] Further GPU optimization.
+- [ ] Improved performance at stock clock speeds.
+- [ ] Reduced frame-time spikes.
+- [ ] Improved texture streaming.
+- [ ] Further memory and resource-management improvements.
+- [ ] Additional shader optimizations.
+- [ ] Continued stability and compatibility testing.
+- [ ] Additional custom menu improvements.
+- [ ] Gyroscope support.
+- [ ] Episodes from Liberty City support.
+  - [ ] The Lost and Damned.
+  - [ ] The Ballad of Gay Tony.
+
+### Episodes from Liberty City
+
+Development of Episodes from Liberty City support is currently underway.
+
+Initial development milestones include:
+
+- Xbox 360 executable analysis.
+- Static recompilation.
+- Native ARM64 compilation.
+- Compilation of 1,435 shaders.
+- SDK integration.
+- Independent EFLC runtime development.
+
+The expansions are not yet available for public gameplay.
+
+The objective is to eventually deliver the complete Grand Theft Auto IV experience on Nintendo Switch, including both expansions.
 
 ## Reporting problems
 
-Open an issue and include:
+If you encounter an issue, please open a GitHub issue and provide:
 
-- the exact build name: `v35-performance` or `v50-quality-rc1`;
-- where you were and what you were doing;
-- whether the game closed, froze, showed broken shadows or only lost frame rate;
-- roughly how long the session had been running;
-- the folder `sdmc:/switch/gta4nx/logs/`, compressed as a ZIP.
+- GTA4NX version.
+- Nintendo Switch model.
+- Handheld or docked mode.
+- Internal rendering resolution.
+- CPU, GPU and memory clock speeds.
+- Location in Liberty City.
+- Description of the issue.
+- Approximate gameplay duration before the issue occurred.
+- Screenshots or video recordings, if available.
+- Game logs compressed as a ZIP.
 
-Do not upload game data, your disc image or the title update.
+Logs directory:
+
+```text
+sdmc:/switch/gta4nx/logs/
+```
+
+Do not upload copyrighted game files, disc images or title updates.
 
 ## Support the project
 
-GTA4NX is a free, non-commercial community project. If you would like to support the work, use
-PayPal's normal **Send Money** option and enter the recipient email below:
+GTA4NX is a free, non-commercial community project.
 
-**[Open PayPal Send Money](https://www.paypal.com/pt/digital-wallet/send-receive-money/send-money)**
+Countless hours have been invested in development, optimization, testing and correcting graphical issues to bring Grand Theft Auto IV to Nintendo Switch.
 
-Recipient: `kabbapaypal@gmail.com`
+If you appreciate the work and would like to support continued development, you can contribute through PayPal.
 
-Any money received will be reinvested in development costs and in future projects requested by the
-community. Contributions do not purchase features and do not guarantee a delivery date. See
-[SUPPORT.md](SUPPORT.md) for full details.
+**[Support GTA4NX through PayPal](https://www.paypal.com/pt/digital-wallet/send-receive-money/send-money)**
+
+Recipient:
+
+`kabbapaypal@gmail.com`
+
+Contributions will be reinvested in development costs and future projects requested by the community.
+
+Donations are entirely optional. They do not purchase access, features or guarantee release dates.
+
+See [SUPPORT.md](SUPPORT.md) for additional information.
 
 ## Credits
 
-This Switch port is built on the work of these projects and people:
+**Kabba536** — GTA4NX development, Nintendo Switch optimizations, graphical corrections, performance improvements, custom in-game menu and project maintenance.
 
-- **[Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp)**: the static recompilation of
-  GTA IV for Xbox 360 that this port is based on.
-- **[LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid)** (vaduur): the ARM64
-  port this Switch version starts from.
-- **ReXGlue** (Tom Clay), derived from **Xenia** (Ben Vanik and contributors): the Xbox 360
-  recompilation runtime.
-- **mesa-switch** (danfromtico, NaGaa95): the NVK Vulkan driver for the Switch.
-- **StevensND**: the Need for Speed: Most Wanted Switch port, a key reference.
-- **switchbrew / devkitPro** (libnx and the toolchain) and **FFmpeg** (audio decoding).
+This Nintendo Switch port builds upon contributions, tools and technical foundations from the following projects and developers:
+
+- **[Liberty Recompiled](https://github.com/OZORDI/LibertyRecomp)** — Original static recompilation of Grand Theft Auto IV for Xbox 360.
+- **[LibertyRecompAndroid](https://github.com/vaduur/LibertyRecompAndroid)** (vaduur) — ARM64 porting foundations.
+- **ReXGlue** (Tom Clay), derived from **Xenia** (Ben Vanik and contributors) — Xbox 360 recompilation runtime.
+- **BigTheftNX-4 / Theft4-NX** (TheGabr0-AI) — Shared technical foundations
+- **reNut** — Rendering and Xbox 360 porting foundations.
+- **mesa-switch** (danfromtico, NaGaa95) — Nintendo Switch graphics development foundations.
+- **StevensND** — Need for Speed: Most Wanted Nintendo Switch port and technical reference.
+- **Aibex** — NoFlicker contributions.
+- **switchbrew / devkitPro** — Nintendo Switch homebrew libraries and development toolchain.
+- **FFmpeg** — Audio decoding.
+- **Community testers** — Gameplay testing, performance reports, bug reports and feedback.
+
+Additional third-party notices and licensing information are provided in the corresponding project files.
+
+Special thanks to everyone supporting, testing and contributing to the project.
 
 ## Source code
 
-Each GitHub Release includes a clearly named source-code archive for that exact build. The runtime
-is based on LibertyRecompAndroid commit `7c97c58e1294331dffd617a5eb7267be55debdfc`; the corresponding
-patch and build tooling are included in the matching source archive. Building requires your own
-`default.xex`; neither game files nor generated game code are distributed.
+GTA4NX is distributed under the GNU General Public License v3 (GPL-3.0), subject to applicable third-party licensing terms.
 
-The historical `source/` directory remains available for the earlier repository build, but users
-and developers should use the source archive attached to the release they downloaded.
+Corresponding source code and build modifications must be made available in accordance with the applicable license requirements.
 
-## License
+Building the project requires your own legitimate game executable.
 
-Liberty Recompiled and LibertyRecompAndroid are licensed under the **GNU GPL v3** (see `LICENSE`),
-and so is this port.
+No copyrighted game files are distributed with this project.
 
-Grand Theft Auto IV is © Rockstar Games / Take-Two Interactive. This is a non-commercial fan
-project, not affiliated with or endorsed by them. No game data files are distributed here; each
-build works only with the user's own copy of the game.
+## License and disclaimer
+
+See [LICENSE](LICENSE) for licensing information.
+
+Grand Theft Auto IV and all associated intellectual property belong to Rockstar Games and Take-Two Interactive.
+
+This is an independent, non-commercial fan project.
+
+It is not affiliated with, sponsored by or endorsed by Rockstar Games, Take-Two Interactive or Nintendo.
+
+Users must provide their own legitimate copy of Grand Theft Auto IV.
+
+---
+
+**Grand Theft Auto IV on Nintendo Switch.**
+
+**Welcome to Liberty City.**
+
+The project continues.
