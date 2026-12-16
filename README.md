@@ -7,7 +7,9 @@ Experience Liberty City directly on Nintendo Switch hardware, with an optimized 
 No game files are included. You must provide your own legitimate copy of Grand Theft Auto IV.
 
 > [!IMPORTANT]
-> **GTA4NX v158 is the current recommended release.**
+> **GTA4NX v163 — Master Edition is the current recommended release.**
+>
+> v163 fixes the mission crashes reported in previous versions (*No Love Lost*, *Paper Trail* and Elizabeta's missions) and adds full support for streaming with switch-frame-tap, with better performance while streaming. It keeps all of v158's optimizations.
 >
 > Recent community testing has reported performance between **26 and 30 FPS at stock clock speeds**, while an overclocked Nintendo Switch OLED achieved an average of **32 FPS**, with a recorded maximum of **41 FPS at 960×540**.
 >
@@ -21,13 +23,15 @@ https://kabba536.github.io/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/
 
 ## Download
 
-### GTA4NX v158 — Best Edition
+### GTA4NX v163 — Master Edition
 
-**[Download the latest release](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v158-best-build-stable)**
+**[Download the latest release](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v163-master-edition)**
 
-Version 158 represents the most complete and visually stable GTA4NX release tested by the developer so far.
+Version 163 builds on v158, the most complete and visually stable GTA4NX release so far, and adds:
 
-It introduces cumulative improvements to performance, graphics, lighting, reflections, memory management, shader processing and overall gameplay stability.
+- **Mission crashes fixed.** The game no longer closes during the motorbike chase in *No Love Lost*, before the rocket hits the helicopter in *Paper Trail*, or in Elizabeta's missions. These crashes were not caused by memory or overclocking: the crash logs sent by testers all pointed to one function of the recompiled code that had a trap where a call belonged. v163 replaces it with the correct call.
+- **Streaming with switch-frame-tap.** The game no longer closes when a stream starts, and while streaming GTA4NX leaves CPU core 3 to the stream for better performance. Without streaming, everything runs exactly as in v158.
+- **All of v158's improvements** to performance, graphics, lighting, reflections, memory management, shader processing and gameplay stability.
 
 Always download the runtime package from the release page.
 
@@ -167,7 +171,9 @@ Some settings require a game restart before taking effect.
 
 ## Stability and playability
 
-Version 158 has undergone developer testing and is now receiving additional community validation.
+Version 163 fixes the mission crashes reported by the community in v158 and earlier versions. The fix was found through the `rex_crash.log` files sent by testers.
+
+Version 158 underwent developer testing and community validation.
 
 During the latest developer testing sessions:
 
@@ -206,7 +212,7 @@ Overclocking is optional.
 
 ## Installation
 
-1. Download the GTA4NX v158 runtime package from the GitHub Releases page.
+1. Download the GTA4NX v163 runtime package from the GitHub Releases page, or use the [installer](https://kabba536.github.io/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/).
 
 2. Extract the package to the root of your Nintendo Switch SD card.
 
@@ -245,7 +251,7 @@ Overclocking is optional.
 
 ## Updating from an older version
 
-Copy the complete `switch` folder from the v158 release package to the root of your SD card and replace the corresponding runtime files.
+Copy the complete `switch` folder from the v163 release package to the root of your SD card and replace the corresponding runtime files.
 
 Always use the executable, configuration file and shader cache provided together with the same release.
 
@@ -255,13 +261,14 @@ Back up your save data and custom settings before updating.
 
 ## Known limitations
 
-Despite the substantial improvements introduced in v158, the Nintendo Switch still has hardware limitations.
+Despite the substantial improvements introduced up to v163, the Nintendo Switch still has hardware limitations.
 
 - Extremely demanding city scenes may temporarily reduce frame rates.
 - Heavy traffic, collisions, particles and complex lighting can increase processing costs.
 - Stock clock speeds may result in occasional delayed texture loading.
 - Initial shader and resource preparation may cause temporary stuttering.
 - Performance varies depending on the selected internal resolution.
+- Some players report that the lighting brightness shifts a few times when leaving an interior. This is under investigation.
 - A perfectly locked 30 FPS experience across every area of Liberty City remains a development goal.
 
 Further optimization and community testing are ongoing.
@@ -315,7 +322,7 @@ If you encounter an issue, please open a GitHub issue and provide:
 - Description of the issue.
 - Approximate gameplay duration before the issue occurred.
 - Screenshots or video recordings, if available.
-- Game logs compressed as a ZIP.
+- Game logs compressed as a ZIP. If the game closed, include `logs/rex/rex_crash.log`: it shows exactly where the game stopped.
 
 Logs directory:
 
