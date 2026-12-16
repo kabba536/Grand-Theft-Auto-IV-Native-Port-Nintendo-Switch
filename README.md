@@ -15,11 +15,13 @@ No game files are included. You must provide your own legitimate copy of Grand T
 
 https://github.com/user-attachments/assets/1d96c072-dab0-4d0d-b4e4-3d3f17e054a4
 
+## Installer
+
+https://kabba536.github.io/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/
+
 ## Download
 
 ### GTA4NX v158 — Best Edition
-
-https://kabba536.github.io/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/
 
 **[Download the latest release](https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/releases/tag/v158-best-build-stable)**
 
