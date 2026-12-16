@@ -8,8 +8,8 @@
 <meta name="description" content="Instala o GTA4NX na Nintendo Switch a partir do teu próprio disco de GTA IV da Xbox 360. Tudo corre no teu browser: nada é enviado.">
 <style>
   :root {
-    --amber: #ffaa00;
-    --amber-2: #ffc24d;
+    --amber: #e3262e;
+    --amber-2: #ff5a5f;
     --ink: #f2efe9;
     --ink-2: #c9c3b8;
     --ink-3: #9d968a;
@@ -34,18 +34,20 @@
   code, .path { font-family: var(--mono); font-size: .92em; background: var(--well); padding: 1px 6px; border-radius: 4px; color: #fff; white-space: nowrap; }
 
   .page { max-width: 780px; margin: 0 auto; padding: 18px 18px 40px; }
-  .flags { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+  .flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 0 auto 18px; max-width: 640px; }
   .flags button { border: 2px solid transparent; background: none; padding: 2px; border-radius: 5px; cursor: pointer; line-height: 0; opacity: .6; }
   .flags button:hover { opacity: 1; }
   .flags button[aria-pressed="true"] { border-color: var(--amber); opacity: 1; }
-  .flags img { width: 30px; height: 20px; object-fit: cover; border-radius: 2px; display: block; }
+  .flags img { width: 28px; height: 19px; object-fit: cover; border-radius: 2px; display: block; }
 
   .head { text-align: center; margin-bottom: 22px; }
-  .title { display: inline-flex; align-items: center; gap: 14px; }
-  .title img { width: 58px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
-  .title h1 { margin: 0; font: 700 44px/1 var(--condensed); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
-  .title h1 span { color: var(--amber); }
-  .title h1 small { display: block; font-size: 17px; letter-spacing: .32em; color: var(--ink-2); margin-top: 4px; }
+  .corner { position: absolute; top: 14px; left: 18px; width: 62px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.55)); z-index: 2; }
+  .title { display: inline-block; }
+  .title h1 { margin: 0; line-height: 0; }
+  .title h1 img { width: 280px; max-width: 70vw; height: auto; filter: drop-shadow(0 6px 16px rgba(0,0,0,.7)); }
+  .title small { display: block; font: 700 17px/1 var(--condensed); letter-spacing: .42em; text-transform: uppercase; color: var(--ink-2);
+    margin-top: 10px; padding-left: .42em; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+  [dir="rtl"] .card, [dir="rtl"] .legal p { text-align: right; }
   .head p { max-width: 560px; margin: 12px auto 0; color: var(--ink-2); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
   .head p b { color: #fff; }
 
@@ -62,8 +64,8 @@
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { border: 0; border-radius: 7px; padding: 10px 16px; cursor: pointer; background: #3a3732; color: #fff; font: 600 14.5px/1.2 var(--text); }
   .btn:hover { background: #4a463f; }
-  .btn.sel { background: var(--amber); color: #1a1200; }
-  .btn.go { background: var(--amber); color: #1a1200; }
+  .btn.sel { background: var(--amber); color: #fff; }
+  .btn.go { background: var(--amber); color: #fff; }
   .btn.go:hover { background: var(--amber-2); }
   .btn.ghost { background: transparent; border: 1px solid var(--card-line); color: var(--ink-2); }
   .btn:disabled { opacity: .35; cursor: default; background: #3a3732; color: #ddd; }
@@ -82,7 +84,7 @@
   label.check { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--ink); cursor: pointer; }
 
   .bar { height: 10px; background: var(--well); border-radius: 999px; overflow: hidden; margin: 14px 0 8px; }
-  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #c77d00, var(--amber)); transition: width .2s; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8f1218, var(--amber)); transition: width .2s; }
   .meter { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 13.5px; color: var(--ink-3); }
   .meter b { color: #fff; font-variant-numeric: tabular-nums; font-weight: 600; }
   .current { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
@@ -94,30 +96,30 @@
   .links { text-align: center; margin: 22px 0 14px; }
   .links a { font-weight: 600; font-style: italic; text-decoration: none; margin: 0 10px; }
   .links a:hover { text-decoration: underline; }
-  .sig { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--ink-2); font-style: italic; font-weight: 600; margin-bottom: 14px; }
-  .sig img { width: 34px; height: auto; }
+  .sig { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; color: var(--ink-2); font-style: italic; font-weight: 600; margin-bottom: 14px; }
+  .sig img { width: 46px; height: auto; }
   .legal { background: var(--card); border: 1px solid var(--card-line); border-radius: 10px; padding: 12px 16px; font-size: 12px; line-height: 1.55;
     color: var(--ink-2); text-align: center; }
   .legal p { margin: 0 0 6px; }
   .legal p:last-child { margin: 0; }
 
+  @media (max-width: 900px) { .flags { padding: 0 64px; } }
   @media (max-width: 560px) {
-    .title h1 { font-size: 34px; }
-    .title h1 small { font-size: 13px; }
-    .title img { width: 44px; }
+    .title h1 img { width: 210px; }
+    .title small { font-size: 13px; }
+    .corner { width: 44px; top: 10px; left: 10px; }
+    .flags { padding-left: 46px; }
   }
   @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 </style>
 </head>
 <body>
 <div class="page">
-  <nav class="flags" aria-label="Idioma / Language">
-    <button type="button" data-lang="pt" aria-pressed="true" title="Português"><img src="assets/flag-pt.svg" alt="Português"></button>
-    <button type="button" data-lang="en" aria-pressed="false" title="English"><img src="assets/flag-gb.svg" alt="English"></button>
-  </nav>
+  <img class="corner" src="assets/logo-k-amber.svg" alt="Kabba536">
+  <nav class="flags" id="flags" aria-label="Language"></nav>
 
   <header class="head">
-    <div class="title"><img src="assets/logo-k-amber.svg" alt=""><h1>GTA4<span>NX</span><small>Installer</small></h1></div>
+    <div class="title"><h1><img src="assets/gta4-logo.png" alt="Grand Theft Auto IV"></h1><small>Installer</small></div>
     <p data-i18n="lead">Instala o <b>GTA IV</b> na <b>Nintendo Switch</b> a partir do teu próprio disco da <b>Xbox 360</b>. Tudo corre <b>neste browser</b>: nada é enviado.</p>
   </header>
 
@@ -171,7 +173,7 @@
     <a href="https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch" target="_blank" rel="noopener" data-i18n="source">Código fonte</a>
     <a href="https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/issues" target="_blank" rel="noopener" data-i18n="issues">Reportar um problema</a>
   </div>
-  <div class="sig"><img src="assets/logo-k-blue.svg" alt=""><span data-i18n="sig">um projeto GTA4NX</span></div>
+  <div class="sig"><span data-i18n="sig">Um projeto de Kabba536</span><img src="assets/logo-k-blue.svg" alt="Kabba536"></div>
   <footer class="legal">
     <p data-i18n="legal1"></p>
     <p data-i18n="legal2"></p>
@@ -179,109 +181,34 @@
 </div>
 
 <script src="assets/xdvdfs.js"></script>
+<script src="assets/i18n.js"></script>
 <script>
 (function () {
   'use strict';
-  var T = {
-    pt: {
-      lead: 'Instala o <b>GTA IV</b> na <b>Nintendo Switch</b> a partir do teu próprio disco da <b>Xbox 360</b>. Tudo corre <b>neste browser</b>: nada é enviado.',
-      unsupported: 'Este browser não consegue gravar no cartão SD. Abre esta página no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> num computador (Windows, macOS ou Linux).',
-      c1: 'Escolhe o teu jogo', isoBtn: 'Imagem do disco (.iso)', dirBtn: 'Pasta do jogo (XEX)',
-      important: '<b>Importante:</b> precisas da tua própria cópia original do jogo: a imagem (<code>.iso</code>) do teu disco de GTA IV da Xbox 360, ou a pasta com os ficheiros copiados dele. Todos os ficheiros do jogo vêm da tua cópia; esta página não fornece nenhum.',
-      folderHint: 'Para a <b>pasta do jogo</b>, escolhe a pasta que tem o <code>default.xex</code>, o <code>common.rpf</code> e a pasta <code>xbox360</code>.',
-      nothing: 'Ainda não escolheste nada.',
-      chosenIso: 'ISO: ', chosenDir: 'Pasta: ',
-      c2: 'Grava no cartão SD', destBtn: 'Escolher o cartão SD',
-      destHint: 'Liga o cartão SD ao computador e escolhe a <b>raiz</b> do cartão (onde estão as pastas <code>switch</code> e <code>Nintendo</code>). Também podes escolher uma pasta no computador e copiá-la depois para o SD.',
-      firstTime: 'Se estás a instalar o jogo pela primeira vez (cerca de 6,6 GB):',
-      fullBtn: 'Instalar tudo',
-      updateLabel: 'Se o jogo já está no SD e só queres a versão nova do port (<code>gta4nx.nro</code> e a cache de shaders):',
-      updBtn: 'Só atualizar o port',
-      files: 'ficheiros', left: 'faltam', stop: 'Parar',
-      report: 'Copiar relatório para suporte', reportCopied: 'Relatório copiado. Cola-o no teu pedido de ajuda.',
-      c3: 'Joga na Switch',
-      g1: 'Põe o cartão SD na Switch. Fica com <code>sdmc:/switch/gta4nx/gta4nx.nro</code> e o jogo em <code>sdmc:/switch/gta4nx/LibertyRecomp/game</code>.',
-      g2: 'Abre o <b>gta4nx</b> no menu do homebrew em <b>modo de título</b>: abre um jogo original da Switch <b>a segurar R</b> para entrar no menu do homebrew. No modo de applet (álbum) o jogo não tem memória suficiente.',
-      g3: 'O primeiro arranque demora mais: o jogo prepara a cache. As atualizações do port fazem-se aqui, com <b>Só atualizar o port</b>: o progresso e o <code>gta4.toml</code> ficam.',
-      source: 'Código fonte', issues: 'Reportar um problema', sig: 'um projeto GTA4NX',
-      legal1: 'GTA4NX é um projeto de fãs, não oficial e sem fins comerciais. Não tem qualquer ligação à Rockstar Games, à Take-Two Interactive, à Nintendo nem à Microsoft, nem é aprovado por elas. Grand Theft Auto e GTA IV são marcas da Take-Two Interactive; Nintendo Switch é marca da Nintendo; Xbox 360 é marca da Microsoft.',
-      legal2: 'Este site não aloja imagens de disco nem ficheiros do jogo. A tua ISO ou pasta do jogo é lida só dentro do teu browser, nunca é enviada, e os ficheiros dela são gravados diretamente no teu cartão SD. Precisas da tua própria cópia do jogo, obtida legalmente.',
-      reading: 'A ler o jogo…',
-      notIso: 'Isto não é uma ISO de um disco da Xbox 360 (não encontrei o sistema de ficheiros XDVDFS).',
-      noXex: 'Não encontrei um <code>default.xex</code> válido na raiz. Escolhe a pasta que tem o default.xex.',
-      notGta: 'Isto não é GTA IV.',
-      ok: 'Jogo certo: GTA IV, edição dos EUA.',
-      otherVersion: 'É GTA IV, mas não é a edição dos EUA para a qual o port foi feito. Para já, só a edição dos EUA funciona.',
-      continueAnyway: 'Continuar mesmo assim',
-      lTitle: 'Title ID', lVersion: 'Versão', lMedia: 'Media ID', lFiles: 'Ficheiros', lSize: 'Tamanho',
-      readErr: 'Erro a ler: ',
-      destRoot: 'Parece a raiz de um cartão SD da Switch. O jogo vai para:',
-      destOther: 'Esta pasta não parece a raiz do cartão SD (não tem a pasta switch nem Nintendo). Os ficheiros vão para a pasta abaixo; depois copia a pasta <code>switch</code> para a raiz do SD:',
-      destDenied: 'Sem permissão para gravar nesta pasta.',
-      gameStep: 'A gravar os ficheiros do jogo…', portStep: 'A descarregar e gravar o port…',
-      stopped: 'Parado. Carrega outra vez no mesmo botão para continuar de onde ficou.',
-      doneFull: 'Pronto! O jogo e o port estão no cartão SD. Segue o passo 3.',
-      doneUpd: 'Pronto! O port foi atualizado para a {v}.',
-      skipped: ' ficheiros já estavam completos e foram saltados.',
-      runErr: 'Erro: ',
-      noManifest: 'Não consegui obter os ficheiros do port deste site. Verifica a ligação à internet e recarrega a página.',
-      badHash: 'O ficheiro descarregado não bate certo com o esperado: ',
-      portVer: 'Versão do port neste site: {v} ({mb} MB).',
-      portUpToDate: 'O port já estava atualizado.'
-    },
-    en: {
-      lead: 'Installs <b>GTA IV</b> on <b>Nintendo Switch</b> from your own <b>Xbox 360</b> disc. Everything runs <b>in this browser</b>: nothing is uploaded.',
-      unsupported: 'This browser cannot write to the SD card. Open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer (Windows, macOS or Linux).',
-      c1: 'Choose your game', isoBtn: 'Disc image (.iso)', dirBtn: 'Game folder (XEX)',
-      important: '<b>Important:</b> you need your own original copy of the game: the image (<code>.iso</code>) of your Xbox 360 GTA IV disc, or the folder with the files copied from it. All game files come from your copy; this page supplies none of them.',
-      folderHint: 'For the <b>game folder</b>, choose the folder that holds <code>default.xex</code>, <code>common.rpf</code> and the <code>xbox360</code> folder.',
-      nothing: 'Nothing chosen yet.',
-      chosenIso: 'ISO: ', chosenDir: 'Folder: ',
-      c2: 'Write to the SD card', destBtn: 'Choose the SD card',
-      destHint: 'Connect the SD card to your computer and choose its <b>root</b> (where the <code>switch</code> and <code>Nintendo</code> folders are). You can also choose a folder on your computer and copy it to the SD card later.',
-      firstTime: 'If you are installing the game for the first time (about 6.6 GB):',
-      fullBtn: 'Install everything',
-      updateLabel: 'If the game is already on the SD card and you only want the new port version (<code>gta4nx.nro</code> and the shader cache):',
-      updBtn: 'Update the port only',
-      files: 'files', left: 'left', stop: 'Stop',
-      report: 'Copy support report', reportCopied: 'Report copied. Paste it into your help request.',
-      c3: 'Play on the Switch',
-      g1: 'Put the SD card in the Switch. You get <code>sdmc:/switch/gta4nx/gta4nx.nro</code> and the game in <code>sdmc:/switch/gta4nx/LibertyRecomp/game</code>.',
-      g2: 'Open <b>gta4nx</b> from the Homebrew Menu in <b>title mode</b>: start an original Switch game <b>while holding R</b> to get the Homebrew Menu. In applet mode (Album) the game does not have enough memory.',
-      g3: 'The first start takes longer: the game builds its cache. Port updates are done here, with <b>Update the port only</b>: your progress and <code>gta4.toml</code> stay.',
-      source: 'Source code', issues: 'Report a problem', sig: 'a GTA4NX project',
-      legal1: 'GTA4NX is an unofficial, non-commercial fan project. It is not affiliated with, endorsed or sponsored by Rockstar Games, Take-Two Interactive, Nintendo or Microsoft. Grand Theft Auto and GTA IV are trademarks of Take-Two Interactive; Nintendo Switch is a trademark of Nintendo; Xbox 360 is a trademark of Microsoft.',
-      legal2: 'This site does not host disc images or game files. Your ISO or game folder is read only inside your browser, is never uploaded, and its files are written straight to your SD card. You need your own legally obtained copy of the game.',
-      reading: 'Reading the game…',
-      notIso: 'This is not an Xbox 360 disc ISO (no XDVDFS file system found).',
-      noXex: 'No valid <code>default.xex</code> at the root. Choose the folder that holds default.xex.',
-      notGta: 'This is not GTA IV.',
-      ok: 'Right game: GTA IV, USA edition.',
-      otherVersion: 'This is GTA IV, but not the USA edition the port was made for. For now only the USA edition works.',
-      continueAnyway: 'Continue anyway',
-      lTitle: 'Title ID', lVersion: 'Version', lMedia: 'Media ID', lFiles: 'Files', lSize: 'Size',
-      readErr: 'Read error: ',
-      destRoot: 'This looks like the root of a Switch SD card. The game goes to:',
-      destOther: 'This folder does not look like the SD card’s root (no switch or Nintendo folder). The files go to the folder below; then copy the <code>switch</code> folder to the root of the SD card:',
-      destDenied: 'No permission to write to this folder.',
-      gameStep: 'Writing the game files…', portStep: 'Downloading and writing the port…',
-      stopped: 'Stopped. Press the same button again to continue where it left off.',
-      doneFull: 'Done! The game and the port are on the SD card. Follow step 3.',
-      doneUpd: 'Done! The port was updated to {v}.',
-      skipped: ' files were already complete and were skipped.',
-      runErr: 'Error: ',
-      noManifest: 'Could not get the port files from this site. Check your internet connection and reload the page.',
-      badHash: 'The downloaded file does not match what was expected: ',
-      portVer: 'Port version on this site: {v} ({mb} MB).',
-      portUpToDate: 'The port was already up to date.'
-    }
-  };
+  var T = window.GTA4NX_I18N, LANGS = window.GTA4NX_LANGS;
 
   var $ = function (id) { return document.getElementById(id); };
-  var lang = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
-  try { var saved = localStorage.getItem('gta4nx-lang'); if (saved === 'pt' || saved === 'en') lang = saved; } catch (e) {}
+  // Language: saved choice, else the browser's (exact, then base language), else English.
+  function pick(code) {
+    code = String(code || '').toLowerCase();
+    if (code === 'pt-br') return 'br';
+    if (code === 'zh-tw' || code === 'zh-hk' || code === 'zh-hant') return 'zh';
+    var base = code.split('-')[0];
+    return T[base] ? base : null;
+  }
+  var lang = null;
+  try { var saved = localStorage.getItem('gta4nx-lang'); if (saved && T[saved]) lang = saved; } catch (e) {}
+  if (!lang) (navigator.languages || [navigator.language]).some(function (c) { return (lang = pick(c)); });
+  if (!lang) lang = 'en';
+  var flagsNav = $('flags');
+  LANGS.forEach(function (l) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.lang = l[0]; b.title = l[2];
+    b.innerHTML = '<img src="assets/flags/' + l[1] + '.svg" alt="' + l[2] + '">';
+    flagsNav.appendChild(b);
+  });
   function t(k, vars) {
-    var s = T[lang][k] || '';
+    var s = T[lang][k] || T.en[k] || '';
     if (vars) Object.keys(vars).forEach(function (n) { s = s.replace('{' + n + '}', vars[n]); });
     return s;
   }
@@ -300,7 +227,9 @@
   function redrawStatus() { Object.keys(shown).forEach(function (id) { var s = shown[id]; setStatus(id, s[0], s[1], s[2], s[3]); }); }
 
   function applyLang() {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'br' ? 'pt-BR' : lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('pageTitle');
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('.flags button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     showChosen(); redrawStatus(); showPortInfo();
@@ -500,6 +429,7 @@
       var f = manifest.files[i], fh = await fileFor(f.dest);
       tick(f.dest);
       var existing = await fh.getFile();
+      if (f.keep && existing.size > 0) { prog.done += f.size; prog.files++; skipped++; tick(); continue; }   // the player's own settings stay
       if (existing.size === f.size && (await sha256Hex(await existing.arrayBuffer())) === f.sha256) {
         prog.done += f.size; prog.files++; skipped++; tick(); continue;
       }

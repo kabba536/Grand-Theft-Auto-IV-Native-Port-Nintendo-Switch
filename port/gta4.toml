@@ -1,0 +1,64 @@
+# GTA IV for the Switch: your options. Every other setting is built into the NRO (app/gta4_switch_defaults.toml).
+# Delete this file and the game writes it again at the next start. A key of the built-in settings written here
+# overrides it (test runs).
+
+# Samples per pixel of the game's edge smoothing (MSAA): 1 (off, the default), 2 or 4. With 1 the renderer's SMAA
+# smooths the edges instead.
+msaa_level = 1
+
+# Frame rate cap: "Off" (the game's own pacing) or "30".
+frame_cap = "Off"
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Button mapping: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+menu_font = "Pixel"
+input_menu_combo = "L+R+UP"
+
+# GTA4NX v158: correcoes da v155-v157 mantidas (resolve_keeps_target off, modo paralelo, Zcull off, xenos_mul,
+# hand-overs off, par de bias HDR, restauro de profundidade sem perdas).
+# Desempenho v158: compressao de profundidade e saidas do vertex shader podadas de volta (mesmos pixeis).
+# Para voltar ao comportamento da v157 numa delas, muda aqui true -> false.
+banjo_deko3d_resolve_keeps_target = false
+gta4nx_rt_sync = 0
+banjo_deko3d_zcull = false
+banjo_deko3d_depth_compression = true
+gta4nx_xenos_mul = true
+banjo_deko3d_color_handover = false
+banjo_deko3d_vs_outputs = true
+gta4nx_resolve_bias_pair = true
+t4_restore_elide = true
+gta4nx_lossless_restore = true
+banjo_deko3d_depth_handover = false
+banjo_deko3d_depth_handover_sampled = false
+banjo_deko3d_depth_handover_readonly = false
+dmc_renut_color_handover_readonly = false
+# Barreiras/caches da GPU (v158 = true/true/false; v157 = false/false/true)
+banjo_deko3d_barrier_merge = true
+banjo_deko3d_barrier_lean = true
+gta4nx_fresh_l2 = false
+
+# Aibex NoFlicker Plus 1.0: capture render-target headers at bind
+blur_renut_stack_surface_headers = true
+banjo_renut_all_surface_headers = true
+ssasr_brightness = 2
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
